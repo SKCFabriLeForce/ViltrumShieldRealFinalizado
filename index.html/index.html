@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Defensor Anti-Bullying</title>
+
+<style>
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460, #e94560);
+    background-size: 400% 400%;
+    animation: fondo 15s ease infinite alternate;
+    color: white;
+    text-align: center;
+    min-height: 100vh;
+}
+
+@keyframes fondo {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+/* ===== GALERÍA SUPERHÉROES ===== */
+
+.heroes-top-gallery{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    padding: 30px 20px 10px;
+    box-sizing: border-box;
+}
+
+.hero-card-top{
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    border-radius: 25px;
+    padding: 15px;
+    width: 220px;
+    transition: transform .4s, box-shadow .4s;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+.hero-card-top:hover{
+    transform: translateY(-10px) scale(1.04);
+    box-shadow: 0 15px 35px rgba(255,255,255,0.25);
+}
+
+.hero-card-top img{
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 3px solid rgba(255,255,255,0.5);
+}
+
+.hero-card-top h3{
+    margin-top: 12px;
+    font-size: 1.3rem;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px white;
+}
+
+/* Pantalla de Bienvenida */
+
+#pantalla-intro {
+    padding: 60px 20px;
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+#pantalla-intro h1 {
+    font-size: 3.5rem;
+    text-transform: uppercase;
+    text-shadow: 0 0 15px white, 0 0 30px #e94560;
+    margin: 0;
+}
+
+#pantalla-intro p {
+    font-size: 1.3rem;
+    line-height: 1.5;
+    margin: 0;
+}
+
+#pantalla-intro button {
+    margin-top: 25px;
+    padding: 18px 40px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(45deg, #e94560, #ff416c);
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(233, 69, 96, 0.4);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+#pantalla-intro button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(233, 69, 96, 0.6);
+}
+
+/* Aplicación Principal */
+
+#pantalla-app {
+    display: none;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    box-sizing: border-box;
+}
+
+.app-layout {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.hero-column {
+    flex: 1;
+    min-width: 320px;
+    max-width: 450px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#heroDisplay {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+    border-radius: 25px;
+    padding: 25px;
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+    text-align: center;
+}
+
+.hero-avatar-container {
+    width: 100%;
+    height: 420px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    border: 5px solid rgba(255, 255, 255, 0.8);
+    transition: all 0.4s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+#heroImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#heroDisplay.fuerza {
+    box-shadow: 0 0 40px rgba(76, 175, 80, 0.6);
+}
+
+#heroDisplay.fuerza .hero-avatar-container {
+    background-color: #1b5e20;
+    border-color: #4cab50;
+}
+
+#heroDisplay.rayo {
+    box-shadow: 0 0 40px rgba(244, 67, 54, 0.6);
+}
+
+#heroDisplay.rayo .hero-avatar-container {
+    background-color: #b71c1c;
+    border-color: #f44336;
+}
+
+#heroDisplay.mente {
+    box-shadow: 0 0 40px rgba(255, 235, 59, 0.4);
+}
+
+#heroDisplay.mente .hero-avatar-container {
+    background-color: #111111;
+    border-color: #ffeb3b;
+}
+
+#heroName {
+    font-size: 2rem;
+    margin: 10px 0;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+#heroDesc {
+    font-size: 1.05rem;
+    opacity: 0.9;
+    line-height: 1.4;
+}
+
+.selection-panel {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 20px;
+}
+
+.selection-panel h2 {
+    margin-top: 0;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+}
+
+.heroes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.hero {
+    padding: 12px 5px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: transform 0.3s, background 0.3s;
+    background: rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.hero-thumb-preview {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    margin-bottom: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    overflow: hidden;
+}
+
+.hero-thumb-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero:hover {
+    transform: scale(1.05);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.selected {
+    border: 2px solid white;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.chat-column {
+    flex: 2;
+    min-width: 350px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.chat {
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    border-radius: 25px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.messages {
+    height: 450px;
+    overflow-y: auto;
+    margin-bottom: 15px;
+    padding-right: 10px;
+}
+
+.user, .bot {
+    padding: 12px 18px;
+    border-radius: 18px;
+    margin: 8px 0;
+    max-width: 80%;
+    clear: both;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.user {
+    background: #e94560;
+    color: white;
+    float: right;
+    border-bottom-right-radius: 5px;
+}
+
+.bot {
+    background: #1a1a2e;
+    color: #00ffff;
+    float: left;
+    border-bottom-left-radius: 5px;
+    white-space: pre-line;
+    border-left: 3px solid #00ffff;
+}
+
+.chat-input-area {
+    display: flex;
+    gap: 10px;
+}
+
+input {
+    flex: 1;
+    padding: 14px 15px;
+    border: none;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.95);
+    color: black;
+    font-size: 1rem;
+    outline: none;
+}
+
+.send {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(45deg, #e94560, #ff416c);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.controls {
+    background: rgba(0,0,0,0.3);
+    padding: 15px;
+    border-radius: 20px;
+}
+
+.plan {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.plan button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.free {
+    background: #0f3460;
+    color: white;
+}
+
+.premium {
+    background: gold;
+    color: black;
+}
+
+.active {
+    box-shadow: 0 0 15px white;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ===== GALERÍA DE HÉROES ===== -->
+
+<div class="heroes-top-gallery">
+
+    <div class="hero-card-top">
+        <img src="Hulk.jpeg" alt="Hulk">
+        <h3>HULK</h3>
+    </div>
+
+    <div class="hero-card-top">
+        <img src="Spiderman.jpeg" alt="Spiderman">
+        <h3>SPIDERMAN</h3>
+    </div>
+
+    <div class="hero-card-top">
+        <img src="batman.jpeg" alt="Batman">
+        <h3>BATMAN</h3>
+    </div>
+
+</div>
+
+<div class="main-container">
+
+    <div id="pantalla-intro">
+        <h1>DEFENSOR ANTI-BULLYING</h1>
+
+        <p>
+            Pide consejos y estrategias de tus héroes favoritos
+            para frenar el acoso escolar de forma inteligente y segura.
+        </p>
+
+        <button onclick="start()">Empezar</button>
+    </div>
+
+    <div id="pantalla-app">
+
+        <div class="app-layout">
+
+            <div class="hero-column">
+
+                <div id="heroDisplay" class="fuerza">
+
+                    <div class="hero-avatar-container">
+                        <img id="heroImage" src="Hulk.jpeg" alt="Héroe">
+                    </div>
+
+                    <h2 id="heroName">HULK</h2>
+
+                    <p id="heroDesc">
+                        Un coloso inquebrantable de fuerza descomunal.
+                    </p>
+
+                </div>
+
+                <div class="selection-panel">
+
+                    <h2>CAMBIAR DE HÉROE</h2>
+
+                    <div class="heroes">
+
+                        <div class="hero selected" onclick="setHero('fuerza',this)">
+
+                            <div class="hero-thumb-preview">
+                                <img src="Hulk.jpeg">
+                            </div>
+
+                            <h3>HULK</h3>
+                            <p>Protector</p>
+
+                        </div>
+
+                        <div class="hero" onclick="setHero('rayo',this)">
+
+                            <div class="hero-thumb-preview">
+                                <img src="Spiderman.jpeg">
+                            </div>
+
+                            <h3>SPIDERMAN</h3>
+                            <p>Velocidad</p>
+
+                        </div>
+
+                        <div class="hero" onclick="setHero('mente',this)">
+
+                            <div class="hero-thumb-preview">
+                                <img src="batman.jpeg">
+                            </div>
+
+                            <h3>BATMAN</h3>
+                            <p>Estrategia</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="chat-column">
+
+                <div class="chat">
+
+                    <div class="messages" id="messages"></div>
+
+                    <div class="chat-input-area">
+
+                        <input
+                            id="input"
+                            placeholder="Cuéntame lo que está pasando..."
+                            onkeypress="handleKey(event)"
+                        >
+
+                        <button class="send" onclick="send()">
+                            Enviar
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="controls">
+
+                    <h2>MODO DE ASISTENCIA</h2>
+
+                    <div class="plan">
+
+                        <button
+                            class="free active"
+                            onclick="setMode('free', this)"
+                        >
+                            Gratis
+                        </button>
+
+                        <button
+                            class="premium"
+                            onclick="setMode('premium', this)"
+                        >
+                            Premium
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+let hero = "fuerza";
+let mode = "free";
+
+const URLs = {
+    fuerza: "Hulk.jpeg",
+    rayo: "Spiderman.jpeg",
+    mente: "batman.jpeg"
+};
+
+function start(){
+
+    document.getElementById("pantalla-intro").style.display = "none";
+
+    document.getElementById("pantalla-app").style.display = "block";
+
+    addMessage(
+        "¡Hola! Aquí Hulk. Estoy listo para ayudarte.",
+        "bot"
+    );
+}
+
+function handleKey(e){
+    if(e.key === 'Enter') send();
+}
+
+function setMode(m, element){
+
+    mode = m;
+
+    document
+    .querySelectorAll('.plan button')
+    .forEach(b => b.classList.remove('active'));
+
+    element.classList.add('active');
+
+    addMessage(
+        "Modo cambiado a: " + m.toUpperCase(),
+        "bot"
+    );
+}
+
+function setHero(h, element){
+
+    hero = h;
+
+    document
+    .querySelectorAll(".hero")
+    .forEach(e => e.classList.remove("selected"));
+
+    element.classList.add("selected");
+
+    let display = document.getElementById("heroDisplay");
+    let mainImg = document.getElementById("heroImage");
+    let name = document.getElementById("heroName");
+    let desc = document.getElementById("heroDesc");
+
+    display.className = h;
+
+    mainImg.src = URLs[h];
+
+    if(h === "fuerza"){
+
+        name.innerText = "HULK";
+
+        desc.innerText =
+        "Hulk usa su fuerza para proteger a los demás.";
+
+        addMessage("Has convocado a HULK", "bot");
+    }
+
+    else if(h === "rayo"){
+
+        name.innerText = "SPIDERMAN";
+
+        desc.innerText =
+        "Spiderman actúa rápido y ayuda a los demás.";
+
+        addMessage("Has convocado a SPIDERMAN", "bot");
+    }
+
+    else{
+
+        name.innerText = "BATMAN";
+
+        desc.innerText =
+        "Batman usa inteligencia y estrategia.";
+
+        addMessage("Has convocado a BATMAN", "bot");
+    }
+}
+
+function send(){
+
+    let input = document.getElementById("input");
+
+    let text = input.value.trim();
+
+    if(!text) return;
+
+    addMessage(text, "user");
+
+    let respuestas = getResponse();
+
+    respuestas.forEach((msg, i) => {
+
+        setTimeout(() => {
+
+            addMessage(msg, "bot");
+
+        }, 600 * (i + 1));
+
+    });
+
+    input.value = "";
+}
+
+function addMessage(text, type){
+
+    let messages = document.getElementById("messages");
+
+    let div = document.createElement("div");
+
+    div.className = type;
+
+    div.innerText = text;
+
+    messages.appendChild(div);
+
+    messages.scrollTop = messages.scrollHeight;
+}
+
+function random(arr){
+    return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function getResponse(){
+
+    let mensajes = [];
+
+    let styles = {
+
+        fuerza:[
+            "HULK: Mantente fuerte.",
+            "HULK: Tu valor es más grande."
+        ],
+
+        rayo:[
+            "SPIDERMAN: Busca ayuda rápido.",
+            "SPIDERMAN: Nunca estás solo."
+        ],
+
+        mente:[
+            "BATMAN: Mantén la calma.",
+            "BATMAN: Usa tu inteligencia."
+        ]
+    };
+
+    mensajes.push(random(styles[hero]));
+
+    mensajes.push(
+        "Recuerda: pedir ayuda es una gran decisión."
+    );
+
+    return mensajes;
+}
+
+</script>
+
+</body>
+</html>
